@@ -1,36 +1,358 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Chatbot
 
-## Getting Started
+Chatbot AI sử dụng:
 
-First, run the development server:
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+* Gemini API
+
+---
+
+# Yêu cầu môi trường
+
+## macOS
+
+Đã kiểm tra trên:
+
+* macOS Ventura
+* macOS Sonoma
+* macOS Sequoia
+
+---
+
+## Node.js
+
+Kiểm tra phiên bản:
+
+```bash
+node -v
+npm -v
+```
+
+Khuyến nghị:
+
+```text
+Node.js >= 20
+npm >= 10
+```
+
+Nếu chưa cài Node.js:
+
+```bash
+brew install node
+```
+
+Kiểm tra lại:
+
+```bash
+node -v
+npm -v
+```
+
+Ví dụ:
+
+```text
+v22.15.0
+10.9.2
+```
+
+---
+
+# Clone source code
+
+```bash
+git clone <repository-url>
+
+cd ai-chatbot
+```
+
+Ví dụ:
+
+```bash
+git clone https://github.com/company/ai-chatbot.git
+
+cd ai-chatbot
+```
+
+---
+
+# Cài đặt dependencies
+
+Chạy:
+
+```bash
+npm install
+```
+
+Lệnh này sẽ cài toàn bộ package được khai báo trong:
+
+```text
+package.json
+```
+
+Ví dụ:
+
+```bash
+@google/genai
+next
+react
+react-dom
+typescript
+tailwindcss
+```
+
+---
+
+# Cấu hình Gemini API Key
+
+Truy cập:
+
+https://aistudio.google.com
+
+Đăng nhập tài khoản Google.
+
+Chọn:
+
+```text
+Get API Key
+```
+
+↓
+
+```text
+Create API Key
+```
+
+↓
+
+Copy API Key.
+
+Ví dụ:
+
+```text
+AIzaSyDxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+---
+
+Mở file:
+
+```text
+.env.local
+```
+
+Cập nhật:
+
+```env
+GEMINI_API_KEY=AIzaSyDxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+Ví dụ:
+
+```env
+GEMINI_API_KEY=AIzaSyAbCdEfGhIjKlMnOpQrStUvWxYz
+```
+
+Lưu file.
+
+---
+
+# Chạy môi trường Development
+
+Khởi động ứng dụng:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Kết quả:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+▲ Next.js
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Local:
+http://localhost:3000
+```
 
-## Learn More
+Mở trình duyệt:
 
-To learn more about Next.js, take a look at the following resources:
+```text
+http://localhost:3000
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Build Production
 
-## Deploy on Vercel
+Build source:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Nếu build thành công sẽ xuất hiện:
+
+```text
+✓ Compiled successfully
+```
+
+---
+
+# Chạy Production
+
+Sau khi build:
+
+```bash
+npm run start
+```
+
+Mặc định:
+
+```text
+http://localhost:3000
+```
+
+---
+
+# Các lệnh thường dùng
+
+## Cài lại toàn bộ package
+
+```bash
+npm install
+```
+
+---
+
+## Chạy local
+
+```bash
+npm run dev
+```
+
+---
+
+## Build project
+
+```bash
+npm run build
+```
+
+---
+
+## Chạy production
+
+```bash
+npm run start
+```
+
+---
+
+## Kiểm tra lỗi eslint
+
+```bash
+npm run lint
+```
+
+---
+
+# Troubleshooting
+
+## Không nhận API Key
+
+Kiểm tra:
+
+```bash
+cat .env.local
+```
+
+Phải có:
+
+```env
+GEMINI_API_KEY=AIza...
+```
+
+Sau khi sửa file:
+
+```bash
+CTRL + C
+
+npm run dev
+```
+
+Khởi động lại server.
+
+---
+
+## Port 3000 đã được sử dụng
+
+Kiểm tra:
+
+```bash
+lsof -i :3000
+```
+
+Ví dụ:
+
+```text
+node 12345
+```
+
+Kill process:
+
+```bash
+kill -9 12345
+```
+
+Sau đó chạy lại:
+
+```bash
+npm run dev
+```
+
+---
+
+## Xóa cache Next.js
+
+```bash
+rm -rf .next
+
+npm run dev
+```
+
+---
+
+## Cài lại dependencies từ đầu
+
+```bash
+rm -rf node_modules
+rm package-lock.json
+
+npm install
+```
+
+---
+
+# Công nghệ sử dụng
+
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+* Gemini 2.5 Flash
+* Node.js
+* npm
+
+---
+
+# Phiên bản khuyến nghị
+
+```text
+Node.js 22+
+npm 10+
+Next.js 15+
+React 19+
+Gemini 2.5 Flash
+```
